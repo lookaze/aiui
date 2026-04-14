@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens – injected at runtime by useTheme()                  */
+/* Default values (light) so the page is usable before JS hydrates.   */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --ai-bg-base: #f8f9fa;
+  --ai-bg-surface: #ffffff;
+  --ai-bg-elevated: #ffffff;
+  --ai-bg-overlay: rgba(0,0,0,0.4);
+
+  --ai-fg-default: #111827;
+  --ai-fg-muted: #4b5563;
+  --ai-fg-subtle: #9ca3af;
+  --ai-fg-on-accent: #ffffff;
+
+  --ai-accent: #6366f1;
+  --ai-accent-hover: #4f46e5;
+  --ai-accent-active: #4338ca;
+
+  --ai-border: #e5e7eb;
+  --ai-border-focus: #6366f1;
+
+  --ai-success: #22c55e;
+  --ai-warning: #f59e0b;
+  --ai-error: #ef4444;
+  --ai-info: #3b82f6;
+
+  --ai-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --ai-ring: 0 0 0 2px rgba(99,102,241,0.3);
+  --ai-radius: 0.5rem;
+  --ai-radius-lg: 0.75rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base resets                                                        */
+/* ------------------------------------------------------------------ */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--ai-bg-base);
+  color: var(--ai-fg-default);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Focus ring utility                                                 */
+/* ------------------------------------------------------------------ */
+
+.ai-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: var(--ai-ring);
+}
+
+/* ------------------------------------------------------------------ */
+/* Transitions                                                        */
+/* ------------------------------------------------------------------ */
+
+.ai-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-transition-fast {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Z-stack perspective container                                      */
+/* ------------------------------------------------------------------ */
+
+.z-stack-viewport {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbar styling                                                  */
+/* ------------------------------------------------------------------ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ai-fg-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ai-fg-muted);
+}
